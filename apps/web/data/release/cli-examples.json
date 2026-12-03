@@ -1,0 +1,72 @@
+{
+  "generatedAt": "2026-12-03T08:02:19.850Z",
+  "network": "localnet",
+  "examples": [
+    {
+      "id": "localnet",
+      "command": "$ leankey localnet --detach --reset",
+      "output": "localnet ready  http://127.0.0.1:8899  (solana-test-validator)\nprogram  TwoKWxqD6kL6ow9bAEZ3Kir9hUFKbocX4LZR4j5R3W6 (release build, upgradeable, authority CfpbRGhMXWHS29v61t521xr9Jeu9wc2FYkBDXRc2qnnQ)\nwallet   DBTRfcCAPX6p4BmDpNLFjEEhsawniMCJSnBG3yZ78bmX  100 SOL  ~/.leankey/localnet/wallet.json\n\n  leankey keygen --out pq.seed\n  leankey open --owner ~/.leankey/localnet/wallet.json --pq pq.seed --network localnet\n  leankey deposit <VAULT> 2 --from ~/.leankey/localnet/wallet.json --network localnet\n  leankey send <VAULT> <TO> 0.5 --owner ~/.leankey/localnet/wallet.json --pq pq.seed --network localnet\n  leankey verify TwoKWxqD6kL6ow9bAEZ3Kir9hUFKbocX4LZR4j5R3W6 --network localnet\n\nrunning in the background (pid 18356); stop it with: leankey localnet --stop",
+      "exitCode": 0
+    },
+    {
+      "id": "keygen",
+      "command": "$ leankey keygen --out ~/.leankey/localnet/pq.seed",
+      "output": "wrote ~/.leankey/localnet/pq.seed (scrypt N=32768, AES-256-GCM, mode 600)\n\nYour post-quantum seed (write these 24 words on paper; they are the only backup)\n  (the 24 words are printed here; write them on paper)\n\nAnyone with these words and your wallet key can withdraw. Nobody with only one of them can.",
+      "exitCode": 0
+    },
+    {
+      "id": "open",
+      "command": "$ leankey open --owner ~/.leankey/localnet/wallet.json --pq ~/.leankey/localnet/pq.seed",
+      "output": "opened 4Cjv5DktBvhWvtvhxsNCuJuvP7ehUfXaLfPQSnRz4Mif (slot 2, vault #0, key #0, 4,461 CU)",
+      "exitCode": 0
+    },
+    {
+      "id": "deposit",
+      "command": "$ leankey deposit 4Cjv5DktBvhWvtvhxsNCuJuvP7ehUfXaLfPQSnRz4Mif 2.5 --from ~/.leankey/localnet/wallet.json",
+      "output": "deposited 2.5 SOL (slot 5, vault balance 2.50152424 SOL)",
+      "exitCode": 0
+    },
+    {
+      "id": "send",
+      "command": "$ leankey send 4Cjv5DktBvhWvtvhxsNCuJuvP7ehUfXaLfPQSnRz4Mif 8h6xxyjezWioMCrhc2JRYH8PgnPZh485LyNQ1hnnFD8j 1.0 --owner ~/.leankey/localnet/wallet.json --pq ~/.leankey/localnet/pq.seed",
+      "output": "sent 1 SOL to 8h6xxyjezWioMCrhc2JRYH8PgnPZh485LyNQ1hnnFD8j (slot 7, key #0 → #1, 486,660 CU)",
+      "exitCode": 0
+    },
+    {
+      "id": "status",
+      "command": "$ leankey status 4Cjv5DktBvhWvtvhxsNCuJuvP7ehUfXaLfPQSnRz4Mif --pq ~/.leankey/localnet/pq.seed",
+      "output": "vault    4Cjv5DktBvhWvtvhxsNCuJuvP7ehUfXaLfPQSnRz4Mif (localnet)\nowner    DBTRfcCAPX6p4BmDpNLFjEEhsawniMCJSnBG3yZ78bmX\nid       #0\nkey      #1  pk_hash 818b6fc4a93395b0…\nstate    open\nbalance  1.50152424 SOL (1.5 SOL withdrawable; 0.00152424 SOL rent-exempt minimum)\nhistory\n          7  sent 1 SOL → 8h6x… key #0→#1, 486,660 CU\n          5  deposit 2.5 SOL, 150 CU\n          2  opened, 4,461 CU",
+      "exitCode": 0
+    },
+    {
+      "id": "vaults",
+      "command": "$ leankey vaults DBTRfcCAPX6p4BmDpNLFjEEhsawniMCJSnBG3yZ78bmX",
+      "output": "#0  4Cjv5DktBvhWvtvhxsNCuJuvP7ehUfXaLfPQSnRz4Mif  key #1  1.50152424 SOL",
+      "exitCode": 0
+    },
+    {
+      "id": "verify-vault",
+      "command": "$ leankey verify 4Cjv5DktBvhWvtvhxsNCuJuvP7ehUfXaLfPQSnRz4Mif",
+      "output": "vault      4Cjv5DktBvhWvtvhxsNCuJuvP7ehUfXaLfPQSnRz4Mif\nprogram    TwoKWxqD6kL6ow9bAEZ3Kir9hUFKbocX4LZR4j5R3W6 (Lean Key on localnet)\naddress    PDA of [\"vault\", owner, #0] with bump 252\nowner      DBTRfcCAPX6p4BmDpNLFjEEhsawniMCJSnBG3yZ78bmX\nkey        #1, 1 one-time keys used\nstate      open, created at slot 2\nbalance    1.50152424 SOL, rent-exempt minimum 0.00152424 SOL",
+      "exitCode": 0
+    },
+    {
+      "id": "send-json",
+      "command": "$ leankey send 4Cjv5DktBvhWvtvhxsNCuJuvP7ehUfXaLfPQSnRz4Mif 8h6xxyjezWioMCrhc2JRYH8PgnPZh485LyNQ1hnnFD8j 0.25 --owner ~/.leankey/localnet/wallet.json --pq ~/.leankey/localnet/pq.seed --json",
+      "output": "{\n  \"signature\": \"3B8mJL6UgyDcxzaFJfwWg72RgW2hY8Z8XRVcEsG8TynGfKmap9WeoGD8KcCQVtPaUCBoq79hKmGvw2PdXbiebdUP\",\n  \"slot\": 10,\n  \"amount\": \"250000000\",\n  \"destination\": \"8h6xxyjezWioMCrhc2JRYH8PgnPZh485LyNQ1hnnFD8j\",\n  \"keyFrom\": \"1\",\n  \"keyTo\": \"2\",\n  \"computeUnits\": 607530\n}",
+      "exitCode": 0
+    },
+    {
+      "id": "refused",
+      "command": "$ leankey send 4Cjv5DktBvhWvtvhxsNCuJuvP7ehUfXaLfPQSnRz4Mif 8h6xxyjezWioMCrhc2JRYH8PgnPZh485LyNQ1hnnFD8j 0.1 --owner ~/.leankey/localnet/wallet.json --pq ~/.leankey/localnet/other.seed",
+      "output": "error: Signed, but the simulation failed: BadSignature (6005): The hash signature does not match the vault's current one-time key. Retry the same intent once the cause is fixed.",
+      "exitCode": 1
+    },
+    {
+      "id": "proofs",
+      "command": "$ leankey proofs",
+      "output": "51 theorems checked by Lean's kernel (leanprover/lean4:v4.36.0, lean-svm a49cc65)\n\nState machine\n  withdraw_requires_owner_signer  Owner signature\n    program/Twokey/Proofs/Machine.lean:127  axioms: propext, Classical.choice, Quot.sound\n  withdraw_requires_valid_wots  Hash signature\n    program/Twokey/Proofs/Machine.lean:139  axioms: propext, Classical.choice, Quot.sound\n  withdraw_rotates_key  Rotation\n    program/Twokey/Proofs/Machine.lean:153  axioms: propext, Classical.choice, Quot.sound\n  intent_binds_transfer  The intent is the transfer (SOL)\n    program/Twokey/Proofs/Machine.lean:169  axioms: propext, Classical.choice, Quot.sound\n  intent_binds_token_transfer  The intent is the transfer (tokens)\n    program/Twokey/Proofs/Machine.lean:187  axioms: propext, Classical.choice, Quot.sound\n  lamports_conserved  Lamports are conserved\n    program/Twokey/Proofs/Machine.lean:205  axioms: propext, Classical.choice, Quot.sound\n  token_amount_conserved  Tokens are conserved\n    program/Twokey/Proofs/Machine.lean:236  axioms: propext, Classical.choice, Quot.sound\n  vault_stays_rent_exempt  Rent\n    program/Twokey/Proofs/Machine.lean:266  axioms: propext, Classical.choice, Quot.sound\n  close_requires_both  Closing needs both keys\n    program/Twokey/Proofs/Machine.lean:285  axioms: propext, Classical.choice, Quot.sound\n  init_once  Once\n    program/Twokey/Proofs/Machine.lean:296  axioms: propext, Classical.choice, Quot.sound\n  no_admin_path  No admin path\n    program/Twokey/Proofs/Machine.lean:324  axioms: propext, Classical.choice, Quot.sound\n  public_owner_key_cannot_move_funds  The owner's wallet key alone moves nothing\n    program/Twokey/Proofs/Machine.lean:365  axioms: propext, Classical.choice, Quot.sound\nProgram source\n  checkVault_ok  `checkVault` in the program's source\n    program/Twokey/Proofs/Code.lean:37  axioms: propext, Classical.choice, Quot.sound\n  withdrawSol_checks  `WithdrawSol` in the program's source\n    program/Twokey/Proofs/Code.lean:74  axioms: propext, Classical.choice, Quot.sound\n  closeVault_checks  `CloseVault` in the program's source\n    program/Twokey/Proofs/Code.lean:93  axioms: propext, Classical.choice, Quot.sound\n  withdrawToken_checks  `WithdrawToken` in the program's source\n    program/Twokey/Proofs/Code.lean:112  axioms: propext, Classical.choice, Quot.sound\n  closeTokenAccount_checks  `CloseTokenAccount` in the program's source\n    program/Twokey/Proofs/Code.lean:137  axioms: propext, Classical.choice, Quot.sound\n  initVault_requires_signer  `InitVault` in the program's source\n    program/Twokey/Proofs/Code.lean:162  axioms: propext, Classical.choice, Quot.sound\nWOTS+ specification\n  wots_complete  Completeness\n    program/Twokey/Proofs/Wots.lean:81  axioms: propext, Classical.choice, Quot.sound\n  verifySteps_eq  The cost of verifying\n    program/Twokey/Proofs/Wots.lean:87  axioms: propext, Quot.sound\n  wots_no_domination  No forgery by walking forward\n    program/Twokey/Proofs/Wots.lean:152  axioms: propext, Classical.choice, Quot.sound\n\nno sorry; nothing rests on more than propext, Quot.sound, Classical.choice. Program sha256 4e174b5a9bdd90ca5092b8db8bb4b0b158b722902a75d863ffc47ae684e69b1d",
+      "exitCode": 0
+    }
+  ]
+}

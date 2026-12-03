@@ -1,0 +1,21 @@
+{
+  "name": "twokey",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "program/tests",
+    "scripts"
+  ],
+  "scripts": {
+    "dev": "bun run --cwd apps/web dev",
+    "build": "bun run --cwd apps/web build",
+    "test": "bun test --cwd packages/core",
+    "ext:build": "bun run --cwd apps/extension build:all",
+    "cli": "bun run apps/cli/src/main.ts",
+    "e2e": "bun scripts/localnet/e2e.ts",
+    "e2e:ext": "bun run --cwd apps/extension e2e",
+    "e2e:app": "bun run --cwd apps/web e2e:app",
+    "release": "make -C program release && bun run --cwd apps/cli build && bun run --cwd apps/extension build:all && bun scripts/release.ts"
+  }
+}

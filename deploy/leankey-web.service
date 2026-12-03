@@ -1,0 +1,26 @@
+# systemd unit for the Lean Key site. Copied to /etc/systemd/system/ by deploy.sh.
+[Unit]
+Description=Lean Key site (Next.js) on :6100
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=leankey
+WorkingDirectory=/opt/leankey/apps/web
+EnvironmentFile=/opt/leankey/apps/web/.env
+Environment=NODE_ENV=production
+Environment=PORT=6100
+Environment=HOSTNAME=127.0.0.1
+ExecStart=/usr/bin/node /opt/leankey/apps/web/node_modules/next/dist/bin/next start -p 6100 -H 127.0.0.1
+Restart=always
+RestartSec=3
+# hardening: the site needs to write only data/settings.json (the /admin settings)
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/leankey/apps/web/data /opt/leankey/apps/web/.next
+
+[Install]
+WantedBy=multi-user.target

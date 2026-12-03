@@ -1,0 +1,43 @@
+{
+  "version": "0.1.0",
+  "binaries": [
+    {
+      "file": "leankey-macos-arm64",
+      "target": "bun-darwin-arm64",
+      "bytes": 60858160,
+      "sha256": "a247496dd8b76b374c70e27ade978094da7aae85ba5d7d62d2fc10923355e58b"
+    },
+    {
+      "file": "leankey-macos-x64",
+      "target": "bun-darwin-x64",
+      "bytes": 66995328,
+      "sha256": "b050f410d0c058a9b36111783498042d77a771b4e2a8a2481cfc11365a5f3bf9"
+    },
+    {
+      "file": "leankey-linux-x64",
+      "target": "bun-linux-x64",
+      "bytes": 105315989,
+      "sha256": "d4595c8f6fd527990c8ac1ed4b689887e0dbae88327898169ae87bded0218114"
+    }
+  ],
+  "files": [
+    {
+      "target": "bun-darwin-arm64",
+      "file": "downloads/0.1.0/cli/leankey-macos-arm64",
+      "sha256": "a247496dd8b76b374c70e27ade978094da7aae85ba5d7d62d2fc10923355e58b",
+      "bytes": 60858160
+    },
+    {
+      "target": "bun-darwin-x64",
+      "file": "downloads/0.1.0/cli/leankey-macos-x64",
+      "sha256": "b050f410d0c058a9b36111783498042d77a771b4e2a8a2481cfc11365a5f3bf9",
+      "bytes": 66995328
+    },
+    {
+      "target": "bun-linux-x64",
+      "file": "downloads/0.1.0/cli/leankey-linux-x64",
+      "sha256": "d4595c8f6fd527990c8ac1ed4b689887e0dbae88327898169ae87bded0218114",
+      "bytes": 105315989
+    }
+  ]
+}

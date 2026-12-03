@@ -1,0 +1,606 @@
+@import "tailwindcss";
+
+/*
+ * Lean Key, in the manner of lean-lang.org: a clean near-white page, slate headings, one bright
+ * blue for everything that acts, and dots on a fine grid. Key A (Ed25519, your wallet) is the blue,
+ * Key B (WOTS+, the one-time post-quantum key) Lean's purple. Paper is the default theme, Vault the
+ * dark one.
+ */
+:root {
+  --bg: #f9fbfd;
+  --surface: #ffffff;
+  --surface-2: #f1f5fb;
+  --ink: #24343a;
+  --heading: #3c545a;
+  --muted: #5b6f75;
+  --line: #dfe5ee;
+  --line-strong: #c8d2e0;
+  /* text-safe tones (≥ 4.5:1 on --bg) and the brighter line tones */
+  --key-a: #0000ff;
+  --key-b: #4d4dff;
+  --key-a-line: #0000ff;
+  --key-b-line: #6666ff;
+  --ice: #a6a6ff;
+  --danger: #c0392b;
+  --on-ink: #ffffff;
+  --terminal: #ffffff;
+  --terminal-ink: #24343a;
+  --code-head: #f3f6fa;
+  --dot: rgba(0, 0, 255, 0.26);
+  --grid-line: rgba(0, 0, 255, 0.06);
+  --syn-kw: #8031a7;
+  --syn-str: #1a7f37;
+  --syn-num: #b45309;
+  --syn-com: #3f7a4f;
+  --syn-type: #0e7c86;
+  --shadow-1: 0 1px 2px rgba(10, 10, 90, 0.05), 0 24px 60px -42px rgba(10, 10, 120, 0.3);
+  --shadow-2: 0 1px 2px rgba(10, 10, 90, 0.06), 0 34px 80px -44px rgba(10, 10, 120, 0.42);
+  --gloss: rgba(255, 255, 255, 0);
+  color-scheme: light;
+}
+:root[data-theme="vault"] {
+  --bg: #0b1120;
+  --surface: #111a2d;
+  --surface-2: #17223a;
+  --ink: #e2e9f3;
+  --heading: #eef3fa;
+  --muted: #93a3b8;
+  --line: rgba(148, 170, 210, 0.15);
+  --line-strong: rgba(148, 170, 210, 0.28);
+  --key-a: #7c7cff;
+  --key-b: #a3a3ff;
+  --key-a-line: #3d3dff;
+  --key-b-line: #6b6bff;
+  --ice: #a6a6ff;
+  --danger: #ff7a66;
+  --on-ink: #0b1120;
+  --terminal: #0e1729;
+  --terminal-ink: #dce6f5;
+  --code-head: #132038;
+  --dot: rgba(110, 110, 255, 0.3);
+  --grid-line: rgba(110, 110, 255, 0.07);
+  --syn-kw: #c39bff;
+  --syn-str: #7ee2a8;
+  --syn-num: #f2c38b;
+  --syn-com: #84b892;
+  --syn-type: #6fd3dc;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 24px 50px -30px rgba(0, 0, 0, 0.7);
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.3), 0 34px 80px -36px rgba(0, 0, 0, 0.8);
+  --gloss: rgba(255, 255, 255, 0);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-heading: var(--heading);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-key-a: var(--key-a);
+  --color-key-b: var(--key-b);
+  --color-danger: var(--danger);
+  --color-ice: var(--ice);
+  --color-key-a-line: var(--key-a-line);
+  --color-key-b-line: var(--key-b-line);
+  --color-on-ink: var(--on-ink);
+  --color-terminal: var(--terminal);
+  --color-terminal-ink: var(--terminal-ink);
+  --color-code-head: var(--code-head);
+  --color-syn-kw: var(--syn-kw);
+  --color-syn-str: var(--syn-str);
+  --color-syn-num: var(--syn-num);
+  --color-syn-com: var(--syn-com);
+  --color-syn-type: var(--syn-type);
+  --font-display: var(--font-open), "Open Sans", Arial, sans-serif;
+  --font-sans: var(--font-open), "Open Sans", Arial, sans-serif;
+  --font-mono: var(--font-fira), "Fira Code", ui-monospace, monospace;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-padding-top: 88px;
+}
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+}
+::selection {
+  background: color-mix(in srgb, var(--key-a) 22%, transparent);
+}
+
+/* Lean's headings: bold, tight, slate; the accent word is blue */
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+  color: var(--heading);
+}
+.engraved {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: -0.03em;
+  color: var(--heading);
+}
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "zero" 1;
+}
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--key-a);
+}
+
+/* links that draw their underline on hover */
+.draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.draw:hover,
+.draw:focus-visible {
+  background-size: 100% 1px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--key-a);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* long-form text (docs, legal) */
+.prose-twokey {
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.prose-twokey > * + * {
+  margin-top: 1.05em;
+}
+.prose-twokey h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--heading);
+  font-size: 1.75rem;
+  line-height: 1.15;
+  margin-top: 2.2em;
+  padding-top: 0.2em;
+}
+.prose-twokey h3 {
+  font-weight: 700;
+  color: var(--heading);
+  font-size: 1.125rem;
+  margin-top: 1.8em;
+}
+.prose-twokey a {
+  color: var(--key-a);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.prose-twokey ul,
+.prose-twokey ol {
+  padding-left: 1.3em;
+}
+.prose-twokey ul {
+  list-style: disc;
+}
+.prose-twokey ol {
+  list-style: decimal;
+}
+.prose-twokey li + li {
+  margin-top: 0.35em;
+}
+.prose-twokey li::marker {
+  color: var(--muted);
+}
+.prose-twokey code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0.08em 0.35em;
+}
+.prose-twokey pre {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.65;
+  background: var(--terminal);
+  color: var(--terminal-ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  overflow-x: auto;
+}
+.prose-twokey pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+.prose-twokey .table-wrap {
+  overflow-x: auto;
+}
+.prose-twokey table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.prose-twokey blockquote {
+  border-left: 2px solid var(--key-a-line);
+  padding-left: 1em;
+  color: var(--muted);
+}
+.prose-twokey hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2.2em 0;
+}
+.prose-twokey h2,
+.prose-twokey h3 {
+  scroll-margin-top: 110px;
+}
+.prose-twokey th {
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line-strong);
+  padding: 8px 12px 8px 0;
+  white-space: nowrap;
+}
+.prose-twokey td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 12px 8px 0;
+  vertical-align: top;
+}
+.prose-twokey blockquote {
+  border-left: 2px solid var(--key-b);
+  padding-left: 1em;
+  color: var(--muted);
+}
+.prose-twokey hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+@layer components {
+/* ------------------------------------------------------------------ materials */
+
+/* the card: white, a hairline, a long soft shadow */
+.porcelain {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+  border-radius: 12px;
+}
+/* frosted white: for pieces that sit over the dot grid */
+.glass {
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-2);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-radius: 12px;
+}
+/* the accent word of a heading */
+.optical-text {
+  color: var(--key-a);
+}
+/* dots, the motif: a plain dot field, and dots on a fine grid */
+.dots {
+  background-image: radial-gradient(circle at 1px 1px, var(--dot) 1.15px, transparent 1.6px);
+  background-size: 22px 22px;
+}
+.grid-dots {
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--dot) 2px, transparent 2.6px),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.fade-edges {
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 35%, transparent 100%);
+}
+/* a dot field behind a card */
+.ambient {
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--dot) 80%, transparent) 1.15px, transparent 1.6px);
+  background-size: 20px 20px;
+  background-position: 10px 10px;
+}
+/* a small pill with a dot, for eyebrows and tags */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--key-a-line) 28%, transparent);
+  background: color-mix(in srgb, var(--key-a-line) 8%, var(--surface));
+  padding: 4px 12px 4px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--key-a);
+}
+.tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.85;
+}
+.tag-b {
+  border-color: color-mix(in srgb, var(--key-b-line) 30%, transparent);
+  background: color-mix(in srgb, var(--key-b-line) 8%, var(--surface));
+  color: var(--key-b);
+}
+
+/* ------------------------------------------------------------------ buttons */
+/* Lean's buttons: 10px corners, a bright blue gradient with a long blue shadow, white for the second action. */
+
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition:
+    box-shadow 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 0.25s,
+    border-color 0.25s,
+    color 0.2s,
+    filter 0.25s,
+    transform 0.14s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(0.5px) scale(0.985);
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--key-a-line);
+  outline-offset: 3px;
+}
+.btn .btn-arrow {
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.btn:hover .btn-arrow {
+  transform: translateX(3px);
+}
+.btn-sm {
+  height: 38px;
+  padding: 0 15px;
+  font-size: 13.5px;
+  border-radius: 9px;
+}
+.btn-md {
+  height: 46px;
+  padding: 0 20px;
+  font-size: 14.5px;
+}
+.btn-lg {
+  height: 56px;
+  padding: 0 28px;
+  font-size: 16px;
+}
+/* a logo in a white tile at the start of the button */
+.btn-chip {
+  display: grid;
+  place-items: center;
+  flex: none;
+  height: calc(100% - 14px);
+  aspect-ratio: 1;
+  margin-right: 2px;
+  border-radius: 7px;
+  color: #24343a;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(9, 40, 120, 0.25);
+}
+.btn:has(> .btn-chip) {
+  padding-left: 7px;
+}
+.btn-sm:has(> .btn-chip) {
+  padding-left: 6px;
+}
+
+.btn-primary,
+.btn-accent {
+  color: #fff;
+  background: linear-gradient(135deg, #0000ff 0%, #2626ff 100%);
+  box-shadow: 0 16px 30px -14px rgba(0, 0, 255, 0.5);
+}
+.btn-primary:hover,
+.btn-accent:hover {
+  filter: brightness(1.06) saturate(1.05);
+  box-shadow: 0 20px 36px -14px rgba(0, 0, 255, 0.6);
+}
+.btn-sm.btn-primary,
+.btn-sm.btn-accent {
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 255, 0.5);
+}
+.btn-secondary {
+  color: var(--ink);
+  border-color: var(--line);
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(10, 10, 90, 0.05);
+}
+.btn-secondary:hover {
+  border-color: color-mix(in srgb, var(--key-a-line) 55%, var(--line));
+  color: var(--key-a);
+}
+.btn-danger {
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+  background: transparent;
+}
+.btn-danger:hover {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 5%, transparent);
+}
+.btn-ghost {
+  color: var(--muted);
+  background: transparent;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+.btn-ghost:hover {
+  color: var(--key-a);
+}
+
+:root[data-theme="vault"] .btn-primary,
+:root[data-theme="vault"] .btn-accent {
+  background: linear-gradient(135deg, #0000ff 0%, #2626ff 100%);
+  box-shadow: 0 16px 34px -16px rgba(40, 40, 255, 0.7);
+}
+:root[data-theme="vault"] .btn-secondary {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--line-strong);
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------------ small pieces */
+
+/* tooltip from data-tip, above the element */
+[data-tip] {
+  position: relative;
+}
+[data-tip]::before {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translate(-50%, 4px);
+  white-space: nowrap;
+  padding: 5px 9px;
+  border-radius: 8px;
+  font: 600 11.5px/1.2 var(--font-sans);
+  color: #fff;
+  background: #24343a;
+  box-shadow: 0 8px 20px -10px rgba(16, 23, 46, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s, transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
+  z-index: 30;
+}
+[data-tip]:hover::before,
+[data-tip]:focus-visible::before {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* accordion: grid rows animate the height */
+.acc-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.35s;
+  opacity: 0;
+}
+.acc-body > div {
+  overflow: hidden;
+}
+.acc-open .acc-body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+/* a pulsing live dot */
+@keyframes live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--key-a-line) 45%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--key-a-line);
+  animation: live-pulse 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+
+}
+
+@keyframes tick {
+  0% {
+    transform: translateY(0.35em);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+.tick {
+  animation: tick 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  display: inline-block;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* CSS loops stop while their section is off screen */
+[data-paused] *,
+[data-paused] *::before,
+[data-paused] *::after {
+  animation-play-state: paused !important;
+}
+
+/* the closing rings turn slowly, each its own way */
+@keyframes fc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.fc-spin,
+.fc-spin-rev {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fc-spin 110s linear infinite;
+}
+.fc-spin-rev {
+  animation-duration: 80s;
+  animation-direction: reverse;
+}

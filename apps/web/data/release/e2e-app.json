@@ -1,0 +1,58 @@
+{
+  "ranAt": "2026-12-03T08:06:37.208Z",
+  "site": "http://localhost:6100",
+  "network": "devnet",
+  "browser": "Chromium (Playwright) + Lean Key extension",
+  "passed": 8,
+  "total": 8,
+  "checks": [
+    {
+      "name": "extension: create a seed with a hot account",
+      "ok": true,
+      "detail": "9ff5… on devnet",
+      "ms": 581
+    },
+    {
+      "name": "fund the hot account with 0.03 SOL on devnet",
+      "ok": true,
+      "detail": "4M56qsHt…",
+      "ms": 946
+    },
+    {
+      "name": "site: connect Lean Key through the wallet modal",
+      "ok": true,
+      "detail": "",
+      "ms": 427
+    },
+    {
+      "name": "site: open a vault (Lean Key gives key #0's hash, the hot account signs InitVault)",
+      "ok": true,
+      "detail": "CzJQ…",
+      "ms": 19536
+    },
+    {
+      "name": "site: deposit 0.01 SOL",
+      "ok": true,
+      "detail": "0.010563925 SOL in the vault",
+      "ms": 2286
+    },
+    {
+      "name": "site: withdraw 0.004 SOL with both signatures, key #0 → #1",
+      "ok": true,
+      "detail": "Sent",
+      "ms": 25440
+    },
+    {
+      "name": "site: the vault list marks the vault as holding this seed's key",
+      "ok": true,
+      "detail": "",
+      "ms": 74
+    },
+    {
+      "name": "site: close the vault, the rest goes back to the owner, key #1 → #2",
+      "ok": true,
+      "detail": "tombstone 0.000563925 SOL",
+      "ms": 26696
+    }
+  ]
+}

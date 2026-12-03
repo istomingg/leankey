@@ -1,0 +1,44 @@
+{
+  "name": "@twokey/extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "build:firefox": "wxt build -b firefox --mv3",
+    "build:edge": "wxt build -b edge",
+    "build:all": "bun scripts/build-all.ts",
+    "test:e2e": "bun test e2e",
+    "postinstall": "wxt prepare",
+    "e2e": "bun tests/e2e.ts",
+    "icons": "bun scripts/icons.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/fira-code": "5.3.0",
+    "@fontsource-variable/open-sans": "5.3.0",
+    "@noble/curves": "2.4.0",
+    "@solana/wallet-standard-features": "1.5.0",
+    "@solana/web3.js": "1.98.4",
+    "@twokey/core": "workspace:*",
+    "@wallet-standard/core": "1.1.2",
+    "@wallet-standard/features": "1.1.1",
+    "bs58": "6.0.0",
+    "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/bun": "1.4.5",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@wallet-standard/app": "1.1.1",
+    "@wxt-dev/module-react": "1.2.2",
+    "playwright": "1.65.2",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "wxt": "0.21.5"
+  }
+}

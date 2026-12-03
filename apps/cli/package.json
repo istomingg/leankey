@@ -1,0 +1,19 @@
+{
+  "name": "@twokey/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": { "leankey": "src/main.ts" },
+  "scripts": {
+    "start": "bun src/main.ts",
+    "build": "bun scripts/build.ts",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@solana/web3.js": "1.98.4",
+    "@twokey/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5"
+  }
+}

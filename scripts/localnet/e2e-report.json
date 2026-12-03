@@ -1,0 +1,202 @@
+{
+  "generated": "2026-12-03T13:42:22.954Z",
+  "validator": "solana-test-validator 4.4.2 (src:1def29ed; feat:9fd5a0b5, client:Agave)",
+  "passed": 26,
+  "total": 26,
+  "checks": [
+    {
+      "name": "the program on localnet is byte-for-byte the release build",
+      "ok": true,
+      "detail": "sha256 4e174b5a9bdd90ca…",
+      "ms": 65
+    },
+    {
+      "name": "keygen writes an encrypted seed file (mode 600, no words inside)",
+      "ok": true,
+      "detail": "scrypt N=32768 r=8 p=1",
+      "ms": 207
+    },
+    {
+      "name": "the 24 words restore the same seed; a wrong password is refused",
+      "ok": true,
+      "detail": "",
+      "ms": 367
+    },
+    {
+      "name": "open: the vault is at its PDA with key #0 = the seed's first key",
+      "ok": true,
+      "detail": "4461 CU",
+      "ms": 1198
+    },
+    {
+      "name": "deposit 3 SOL",
+      "ok": true,
+      "detail": "",
+      "ms": 1098
+    },
+    {
+      "name": "send 0.5 SOL: exactly that arrives, key #0 → #1",
+      "ok": true,
+      "detail": "486660 CU",
+      "ms": 1226
+    },
+    {
+      "name": "send to the owner's own wallet, key #1 → #2",
+      "ok": true,
+      "detail": "647820 CU",
+      "ms": 1217
+    },
+    {
+      "name": "refused before signing: more than is above rent (no key used)",
+      "ok": true,
+      "detail": "",
+      "ms": 165
+    },
+    {
+      "name": "refused before signing: an empty destination below its rent minimum",
+      "ok": true,
+      "detail": "",
+      "ms": 167
+    },
+    {
+      "name": "SPL token: deposit 100, send 40 to a new wallet (its token account created)",
+      "ok": true,
+      "detail": "582163 CU",
+      "ms": 2393
+    },
+    {
+      "name": "Token-2022: deposit 10, send 3",
+      "ok": true,
+      "detail": "509072 CU",
+      "ms": 2418
+    },
+    {
+      "name": "the owner's wallet key without the PQ seed moves nothing",
+      "ok": true,
+      "detail": "BadSignature (6005)",
+      "ms": 76
+    },
+    {
+      "name": "an old one-time signature is dead after rotation (replay)",
+      "ok": true,
+      "detail": "BadSignature (6005)",
+      "ms": 506
+    },
+    {
+      "name": "a valid signature with a changed amount is refused",
+      "ok": true,
+      "detail": "BadSignature (6005)",
+      "ms": 477
+    },
+    {
+      "name": "a valid signature with a changed destination is refused",
+      "ok": true,
+      "detail": "BadSignature (6005)",
+      "ms": 460
+    },
+    {
+      "name": "a signed intent whose transaction never landed (stale blockhash) is kept for retry",
+      "ok": true,
+      "detail": "BlockhashNotFound; the journal keeps the intent",
+      "ms": 8
+    },
+    {
+      "name": "journal: a different intent for the same key is refused; the same intent is retried and lands",
+      "ok": true,
+      "detail": "567240 CU",
+      "ms": 1388
+    },
+    {
+      "name": "a valid token signature with a swapped asset is refused",
+      "ok": true,
+      "detail": "BadSignature (6005); then the signed intent itself landed",
+      "ms": 1265
+    },
+    {
+      "name": "another signer posing as the owner is refused (before any signature is checked)",
+      "ok": true,
+      "detail": "NotOwner (6001)",
+      "ms": 250
+    },
+    {
+      "name": "send max SPL, then close the empty token account (rent back)",
+      "ok": true,
+      "detail": "608791 CU",
+      "ms": 2471
+    },
+    {
+      "name": "close the vault: everything above rent swept, tombstone stays",
+      "ok": true,
+      "detail": "567239 CU",
+      "ms": 1220
+    },
+    {
+      "name": "a closed vault can never be opened again (AlreadyOpen)",
+      "ok": true,
+      "detail": "AlreadyOpen (6003)",
+      "ms": 396
+    },
+    {
+      "name": "tokens left in a closed vault can still be withdrawn",
+      "ok": true,
+      "detail": "530214 CU",
+      "ms": 1224
+    },
+    {
+      "name": "verify the vault: PDA derivation, program, tombstone",
+      "ok": true,
+      "detail": "",
+      "ms": 70
+    },
+    {
+      "name": "history decoded from the chain matches what happened",
+      "ok": true,
+      "detail": "21 entries",
+      "ms": 30
+    },
+    {
+      "name": "a second vault of the same owner with the same seed is independent",
+      "ok": true,
+      "detail": "",
+      "ms": 1195
+    }
+  ],
+  "computeUnits": {
+    "InitVault": {
+      "runs": 1,
+      "min": 4461,
+      "max": 4461,
+      "avg": 4461
+    },
+    "WithdrawSol": {
+      "runs": 3,
+      "min": 486660,
+      "max": 647820,
+      "avg": 567240
+    },
+    "WithdrawToken (SPL)": {
+      "runs": 3,
+      "min": 447775,
+      "max": 582163,
+      "avg": 532861
+    },
+    "WithdrawToken (Token-2022)": {
+      "runs": 2,
+      "min": 509072,
+      "max": 530214,
+      "avg": 519643
+    },
+    "CloseTokenAccount": {
+      "runs": 1,
+      "min": 608791,
+      "max": 608791,
+      "avg": 608791
+    },
+    "CloseVault": {
+      "runs": 1,
+      "min": 567239,
+      "max": 567239,
+      "avg": 567239
+    }
+  }
+}

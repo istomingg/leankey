@@ -1,0 +1,759 @@
+{
+  "generated": "2026-12-02T23:11:39.662Z",
+  "commit": null,
+  "sourceHash": "3793a67737889fdf9fa2cea6fc5b1951ce838b5e69ea8cdab273aafb95a78bac",
+  "lean": "leanprover/lean4:v4.36.0",
+  "leanSvm": {
+    "repo": "https://github.com/aeyakovenko/lean-svm",
+    "rev": "a49cc65f84682eca6c5ddaefc5c22a5a19a55b48"
+  },
+  "program": {
+    "file": "program/build/twokey.so",
+    "sha256": "4e174b5a9bdd90ca5092b8db8bb4b0b158b722902a75d863ffc47ae684e69b1d",
+    "bytes": 14688
+  },
+  "standardAxioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "theorems": [
+    {
+      "name": "Twokey.Proofs.stepInit_ok",
+      "short": "stepInit_ok",
+      "title": null,
+      "doc": "",
+      "statement": "theorem stepInit_ok {vid : UInt64} {pk0 : Bytes} (h : stepInit e w c vid pk0 = .ok w') :\n    c.owner ≠ e.addr ∧ c.signed = true ∧ w.vault = none ∧ pk0 ≠ zero32 ∧\n    e.addr = e.pda c.owner vid ∧ w.rentMin - w.lamports e.addr ≤ w.lamports c.owner ∧\n    w' = { w with\n      vault",
+      "file": "program/Twokey/Proofs/Machine.lean",
+      "line": 14,
+      "kind": "State machine",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.stepSol_ok",
+      "short": "stepSol_ok",
+      "title": null,
+      "doc": "",
+      "statement": "theorem stepSol_ok {amount : UInt64} {next : Bytes} {sig : List Bytes}\n    (h : stepSol e w c amount next sig = .ok w') :\n    c.dest ≠ e.addr ∧ c.signed = true ∧ ∃ v, w.vault = some v ∧ v.owner = c.owner ∧ amount ≠ 0 ∧\n      next ≠ zero32 ∧\n      verify (ctxOf e v) (intentOf e v actWithdrawSol zero32 amount c.dest next).encode sig v.pkHash = true ∧\n      w.rentMin ≤ w.lamports e.addr ∧ amount.toNat ≤ w.lamports e.addr - w.rentMin ∧ v.keyIndex ≠ maxU64 ∧\n      w' = { w with\n        lamports",
+      "file": "program/Twokey/Proofs/Machine.lean",
+      "line": 29,
+      "kind": "State machine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.stepToken_ok",
+      "short": "stepToken_ok",
+      "title": null,
+      "doc": "",
+      "statement": "theorem stepToken_ok {amount : UInt64} {next : Bytes} {sig : List Bytes}\n    (h : stepToken e w c amount next sig = .ok w') :\n    c.src ≠ e.addr ∧ c.dest ≠ e.addr ∧ c.src ≠ c.dest ∧ c.signed = true ∧\n    ∃ v s d, w.vault = some v ∧ v.owner = c.owner ∧ w.tokens c.src = some s ∧\n      w.tokens c.dest = some d ∧ s.owner = e.addr ∧ s.mint = c.mint ∧ w.hook c.mint = false ∧\n      amount ≠ 0 ∧ next ≠ zero32 ∧\n      verify (ctxOf e v) (intentOf e v actWithdrawToken c.mint amount c.dest next).encode sig v.pkHash = true ∧\n      d.mint = c.mint ∧ amount.toNat ≤ s.amount ∧ v.keyIndex ≠ maxU64 ∧\n      w' = { w with\n        tokens",
+      "file": "program/Twokey/Proofs/Machine.lean",
+      "line": 47,
+      "kind": "State machine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.stepCloseToken_ok",
+      "short": "stepCloseToken_ok",
+      "title": null,
+      "doc": "",
+      "statement": "theorem stepCloseToken_ok {next : Bytes} {sig : List Bytes}\n    (h : stepCloseToken e w c next sig = .ok w') :\n    c.src ≠ e.addr ∧ c.dest ≠ e.addr ∧ c.src ≠ c.dest ∧ c.signed = true ∧\n    ∃ v s, w.vault = some v ∧ v.owner = c.owner ∧ w.tokens c.src = some s ∧ s.owner = e.addr ∧\n      next ≠ zero32 ∧\n      verify (ctxOf e v) (intentOf e v actCloseTokenAccount s.mint 0 c.dest next).encode sig v.pkHash = true ∧\n      s.amount = 0 ∧ v.keyIndex ≠ maxU64 ∧\n      w' = { w with\n        tokens",
+      "file": "program/Twokey/Proofs/Machine.lean",
+      "line": 69,
+      "kind": "State machine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.stepCloseVault_ok",
+      "short": "stepCloseVault_ok",
+      "title": null,
+      "doc": "",
+      "statement": "theorem stepCloseVault_ok {next : Bytes} {sig : List Bytes}\n    (h : stepCloseVault e w c next sig = .ok w') :\n    c.dest ≠ e.addr ∧ c.signed = true ∧ ∃ v, w.vault = some v ∧ v.owner = c.owner ∧ next ≠ zero32 ∧\n      verify (ctxOf e v) (intentOf e v actCloseVault zero32 0 c.dest next).encode sig v.pkHash = true ∧\n      w.rentMin ≤ w.lamports e.addr ∧ v.keyIndex ≠ maxU64 ∧\n      w' = { w with\n        lamports",
+      "file": "program/Twokey/Proofs/Machine.lean",
+      "line": 89,
+      "kind": "State machine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.setL_same",
+      "short": "setL_same",
+      "title": null,
+      "doc": "",
+      "statement": "theorem setL_same (f : Key → Nat) (k : Key) (n : Nat) : setL f k n k = n",
+      "file": "program/Twokey/Proofs/Machine.lean",
+      "line": 107,
+      "kind": "State machine",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.setL_other",
+      "short": "setL_other",
+      "title": null,
+      "doc": "",
+      "statement": "theorem setL_other (f : Key → Nat) (k k' : Key) (n : Nat) (h : k' ≠ k) : setL f k n k' = f k'",
+      "file": "program/Twokey/Proofs/Machine.lean",
+      "line": 108,
+      "kind": "State machine",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.setT_same",
+      "short": "setT_same",
+      "title": null,
+      "doc": "",
+      "statement": "theorem setT_same (f : Key → Option TokenAcct) (k : Key) (t : Option TokenAcct) : setT f k t k = t",
+      "file": "program/Twokey/Proofs/Machine.lean",
+      "line": 110,
+      "kind": "State machine",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.setT_other",
+      "short": "setT_other",
+      "title": null,
+      "doc": "",
+      "statement": "theorem setT_other (f : Key → Option TokenAcct) (k k' : Key) (t : Option TokenAcct) (h : k' ≠ k) :\n    setT f k t k' = f k'",
+      "file": "program/Twokey/Proofs/Machine.lean",
+      "line": 112,
+      "kind": "State machine",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.withdraw_requires_owner_signer",
+      "short": "withdraw_requires_owner_signer",
+      "title": "Owner signature",
+      "doc": "Every instruction other than `InitVault` succeeds only when the vault is open and its recorded owner signed the transaction.",
+      "statement": "theorem withdraw_requires_owner_signer (h : step e w c = .ok w') (hop : c.op.sig? = some sig) :\n    c.signed = true ∧ ∃ v, w.vault = some v ∧ v.owner = c.owner",
+      "file": "program/Twokey/Proofs/Machine.lean",
+      "line": 127,
+      "kind": "State machine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.withdraw_requires_valid_wots",
+      "short": "withdraw_requires_valid_wots",
+      "title": "Hash signature",
+      "doc": "Every instruction that moves anything succeeds only when its WOTS+ signature verifies, under the vault's current one-time key, for an intent naming this program, this vault and the current key index.",
+      "statement": "theorem withdraw_requires_valid_wots (h : step e w c = .ok w') (hop : c.op.sig? = some sig) :\n    ∃ v i, w.vault = some v ∧ i.programId = e.programId ∧ i.vault = e.addr ∧\n      i.keyIndex = v.keyIndex ∧ verify (ctxOf e v) (Intent.encode i) sig v.pkHash = true",
+      "file": "program/Twokey/Proofs/Machine.lean",
+      "line": 139,
+      "kind": "State machine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.withdraw_rotates_key",
+      "short": "withdraw_rotates_key",
+      "title": "Rotation",
+      "doc": "After every such success the vault holds the next one-time key: its index is one more and its hash is the one the intent named. The owner never changes.",
+      "statement": "theorem withdraw_rotates_key (h : step e w c = .ok w') (hop : c.op.next? = some next) :\n    ∃ v v', w.vault = some v ∧ w'.vault = some v' ∧ v'.keyIndex = v.keyIndex + 1 ∧\n      v'.pkHash = next ∧ v'.owner = c.owner ∧ v'.owner = v.owner",
+      "file": "program/Twokey/Proofs/Machine.lean",
+      "line": 153,
+      "kind": "State machine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.intent_binds_transfer",
+      "short": "intent_binds_transfer",
+      "title": "The intent is the transfer (SOL)",
+      "doc": "What moves is exactly the signed intent's amount, from the vault to the intent's destination, and the intent is a SOL intent.",
+      "statement": "theorem intent_binds_transfer {amount : UInt64} {next : Bytes} {sig : List Bytes}\n    (h : step e w c = .ok w') (hop : c.op = .withdrawSol amount next sig) :\n    ∃ v, w.vault = some v ∧\n      verify (ctxOf e v) (intentOf e v actWithdrawSol zero32 amount c.dest next).encode sig v.pkHash = true ∧\n      (intentOf e v actWithdrawSol zero32 amount c.dest next).asset = zero32 ∧\n      w'.lamports (intentOf e v actWithdrawSol zero32 amount c.dest next).destination =\n        w.lamports c.dest + (intentOf e v actWithdrawSol zero32 amount c.dest next).amount.toNat ∧\n      w'.lamports e.addr =\n        w.lamports e.addr - (intentOf e v actWithdrawSol zero32 amount c.dest next).amount.toNat",
+      "file": "program/Twokey/Proofs/Machine.lean",
+      "line": 169,
+      "kind": "State machine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.intent_binds_token_transfer",
+      "short": "intent_binds_token_transfer",
+      "title": "The intent is the transfer (tokens)",
+      "doc": "The tokens that move are the intent's amount of the intent's asset (the mint), from the vault's own token account to the intent's destination.",
+      "statement": "theorem intent_binds_token_transfer {amount : UInt64} {next : Bytes} {sig : List Bytes}\n    (h : step e w c = .ok w') (hop : c.op = .withdrawToken amount next sig) :\n    ∃ v s d, w.vault = some v ∧ w.tokens c.src = some s ∧ w.tokens c.dest = some d ∧\n      verify (ctxOf e v) (intentOf e v actWithdrawToken c.mint amount c.dest next).encode sig v.pkHash = true ∧\n      s.owner = e.addr ∧ s.mint = (intentOf e v actWithdrawToken c.mint amount c.dest next).asset ∧\n      d.mint = (intentOf e v actWithdrawToken c.mint amount c.dest next).asset ∧\n      w'.tokens (intentOf e v actWithdrawToken c.mint amount c.dest next).destination =\n        some { d with amount",
+      "file": "program/Twokey/Proofs/Machine.lean",
+      "line": 187,
+      "kind": "State machine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.lamports_conserved",
+      "short": "lamports_conserved",
+      "title": "Lamports are conserved",
+      "doc": "Every successful instruction moves lamports between two distinct accounts at most: their sum is unchanged and every other account is untouched.",
+      "statement": "theorem lamports_conserved (h : step e w c = .ok w') :\n    ∃ a b, a ≠ b ∧ (∀ k, k ≠ a → k ≠ b → w'.lamports k = w.lamports k) ∧\n      w'.lamports a + w'.lamports b = w.lamports a + w.lamports b",
+      "file": "program/Twokey/Proofs/Machine.lean",
+      "line": 205,
+      "kind": "State machine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.token_amount_conserved",
+      "short": "token_amount_conserved",
+      "title": "Tokens are conserved",
+      "doc": "Every successful instruction changes at most two token accounts, and the sum of their amounts stays the same (a closed account held 0).",
+      "statement": "theorem token_amount_conserved (h : step e w c = .ok w') :\n    ∃ a b, a ≠ b ∧ (∀ k, k ≠ a → k ≠ b → w'.tokens k = w.tokens k) ∧\n      amt w' a + amt w' b = amt w a + amt w b",
+      "file": "program/Twokey/Proofs/Machine.lean",
+      "line": 236,
+      "kind": "State machine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.vault_stays_rent_exempt",
+      "short": "vault_stays_rent_exempt",
+      "title": "Rent",
+      "doc": "No instruction takes an open vault below its rent-exempt minimum, and opening one funds it to at least that minimum.",
+      "statement": "theorem vault_stays_rent_exempt (hinv : RentExempt e w) (h : step e w c = .ok w') : RentExempt e w'",
+      "file": "program/Twokey/Proofs/Machine.lean",
+      "line": 266,
+      "kind": "State machine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.close_requires_both",
+      "short": "close_requires_both",
+      "title": "Closing needs both keys",
+      "doc": "`CloseVault` succeeds only with the owner's signature and a valid hash signature of the closing intent.",
+      "statement": "theorem close_requires_both {next : Bytes} {sig : List Bytes} (h : step e w c = .ok w')\n    (hop : c.op = .closeVault next sig) :\n    c.signed = true ∧ ∃ v, w.vault = some v ∧ v.owner = c.owner ∧\n      verify (ctxOf e v) (intentOf e v actCloseVault zero32 0 c.dest next).encode sig v.pkHash = true",
+      "file": "program/Twokey/Proofs/Machine.lean",
+      "line": 285,
+      "kind": "State machine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.init_once",
+      "short": "init_once",
+      "title": "Once",
+      "doc": "`InitVault` succeeds only where no vault is open, and the vault it opens belongs to the signer whose address derivation it is.",
+      "statement": "theorem init_once {vid : UInt64} {pk0 : Bytes} (h : step e w c = .ok w') (hop : c.op = .init vid pk0) :\n    w.vault = none ∧ c.signed = true ∧ e.addr = e.pda c.owner vid ∧\n      w'.vault = some { owner",
+      "file": "program/Twokey/Proofs/Machine.lean",
+      "line": 296,
+      "kind": "State machine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.no_reopen",
+      "short": "no_reopen",
+      "title": null,
+      "doc": "Once a vault is open (closed vaults included: closing leaves a tombstone), it cannot be opened again, by anyone.",
+      "statement": "theorem no_reopen {vid : UInt64} {pk0 : Bytes} (hv : w.vault.isSome = true) (hop : c.op = .init vid pk0) :\n    ∃ err, step e w c = .error err",
+      "file": "program/Twokey/Proofs/Machine.lean",
+      "line": 306,
+      "kind": "State machine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.hashAuthorized_of_ok",
+      "short": "hashAuthorized_of_ok",
+      "title": null,
+      "doc": "An instruction with a hash signature succeeds only when that signature is valid for the vault's current key.",
+      "statement": "theorem hashAuthorized_of_ok (h : step e w c = .ok w') (hop : c.op.sig? = some sig) :\n    HashAuthorized e w c",
+      "file": "program/Twokey/Proofs/Machine.lean",
+      "line": 316,
+      "kind": "State machine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.no_admin_path",
+      "short": "no_admin_path",
+      "title": "No admin path",
+      "doc": "Every successful instruction is either the opening of an unopened vault by its owner, or carries both the owner's signature and a valid hash signature for the vault's current key. There is no other way to change anything.",
+      "statement": "theorem no_admin_path (h : step e w c = .ok w') :\n    (∃ vid pk0, c.op = .init vid pk0 ∧ w.vault = none ∧ c.signed = true ∧ e.addr = e.pda c.owner vid) ∨\n    (c.signed = true ∧ (∃ v, w.vault = some v ∧ v.owner = c.owner) ∧ HashAuthorized e w c)",
+      "file": "program/Twokey/Proofs/Machine.lean",
+      "line": 324,
+      "kind": "State machine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.apply_unauthorized",
+      "short": "apply_unauthorized",
+      "title": null,
+      "doc": "With a vault open, a call without a valid hash signature changes nothing at all.",
+      "statement": "theorem apply_unauthorized (hv : w.vault.isSome = true) (hno : ¬ HashAuthorized e w c) :\n    apply e w c = w",
+      "file": "program/Twokey/Proofs/Machine.lean",
+      "line": 349,
+      "kind": "State machine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.public_owner_key_cannot_move_funds",
+      "short": "public_owner_key_cannot_move_funds",
+      "title": "The owner's wallet key alone moves nothing",
+      "doc": "Take any sequence of instructions, signed by anyone, the vault's owner key included (a drainer holding it, or a quantum computer that recovered it, or the Open Key Challenge where it is public). If none of them carries a valid WOTS+ signature for the vault's one-time key current when it runs, the world is exactly as before: not a lamport, not a token, not the key moves, so nothing is stolen and the vault is not locked.",
+      "statement": "theorem public_owner_key_cannot_move_funds :\n    ∀ (calls : List Call) (w : World), w.vault.isSome = true → NoHashSignature e w calls →\n      run e w calls = w",
+      "file": "program/Twokey/Proofs/Machine.lean",
+      "line": 365,
+      "kind": "State machine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.Code.nextDistinct_state",
+      "short": "nextDistinct_state",
+      "title": null,
+      "doc": "",
+      "statement": "theorem nextDistinct_state (acc : AccountView) (s s' : SvmState) (x : AccountView)\n    (h : nextDistinct acc s = .ok x s') : s' = s",
+      "file": "program/Twokey/Proofs/Code.lean",
+      "line": 17,
+      "kind": "Program source",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.Code.checkVault_ok",
+      "short": "checkVault_ok",
+      "title": "`checkVault` in the program's source",
+      "doc": "It passes only if the owner account signed, the vault is owned by this program, and the vault's stored owner is the owner account's address.",
+      "statement": "theorem checkVault_ok {owner vault progId : UInt64} {s s' : SvmState}\n    (h : checkVault owner vault progId s = .ok () s') :\n    VaultChecked s owner vault progId ∧ s' = s",
+      "file": "program/Twokey/Proofs/Code.lean",
+      "line": 37,
+      "kind": "Program source",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.Code.withdrawSol_checks",
+      "short": "withdrawSol_checks",
+      "title": "`WithdrawSol` in the program's source",
+      "doc": "succeeds only after `checkVault` passed on the state it started from: the owner signed and the vault is this program's and records that owner.",
+      "statement": "theorem withdrawSol_checks (a0 progId ix : UInt64) (s s' : SvmState)\n    (h : withdrawSol a0 progId ix s = .ok () s') : ∃ vault, VaultChecked s a0 vault progId",
+      "file": "program/Twokey/Proofs/Code.lean",
+      "line": 74,
+      "kind": "Program source",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.Code.closeVault_checks",
+      "short": "closeVault_checks",
+      "title": "`CloseVault` in the program's source",
+      "doc": ": the same checks.",
+      "statement": "theorem closeVault_checks (a0 progId ix : UInt64) (s s' : SvmState)\n    (h : closeVault a0 progId ix s = .ok () s') : ∃ vault, VaultChecked s a0 vault progId",
+      "file": "program/Twokey/Proofs/Code.lean",
+      "line": 93,
+      "kind": "Program source",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.Code.withdrawToken_checks",
+      "short": "withdrawToken_checks",
+      "title": "`WithdrawToken` in the program's source",
+      "doc": ": the same checks.",
+      "statement": "theorem withdrawToken_checks (a0 progId ix : UInt64) (s s' : SvmState)\n    (h : withdrawToken a0 progId ix s = .ok () s') : ∃ vault, VaultChecked s a0 vault progId",
+      "file": "program/Twokey/Proofs/Code.lean",
+      "line": 112,
+      "kind": "Program source",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.Code.closeTokenAccount_checks",
+      "short": "closeTokenAccount_checks",
+      "title": "`CloseTokenAccount` in the program's source",
+      "doc": ": the same checks.",
+      "statement": "theorem closeTokenAccount_checks (a0 progId ix : UInt64) (s s' : SvmState)\n    (h : closeTokenAccount a0 progId ix s = .ok () s') : ∃ vault, VaultChecked s a0 vault progId",
+      "file": "program/Twokey/Proofs/Code.lean",
+      "line": 137,
+      "kind": "Program source",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.Code.initVault_requires_signer",
+      "short": "initVault_requires_signer",
+      "title": "`InitVault` in the program's source",
+      "doc": "succeeds only if the owner account signed.",
+      "statement": "theorem initVault_requires_signer (a0 progId ix : UInt64) (s s' : SvmState)\n    (h : initVault a0 progId ix s = .ok () s') : s.readU8 (a0 + ABI.accIsSignerOffset) ≠ 0",
+      "file": "program/Twokey/Proofs/Code.lean",
+      "line": 162,
+      "kind": "Program source",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.chain_split",
+      "short": "chain_split",
+      "title": null,
+      "doc": "Walking `a + b` steps is walking `a` steps, then `b` more from where that ended.",
+      "statement": "theorem chain_split (c : KeyCtx) (i : Nat) :\n    ∀ (a s b : Nat) (x : Bytes), chain c i s (a + b) x = chain c i (s + a) b (chain c i s a x)",
+      "file": "program/Twokey/Proofs/Wots.lean",
+      "line": 11,
+      "kind": "WOTS+ specification",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.getD_map_range",
+      "short": "getD_map_range",
+      "title": null,
+      "doc": "",
+      "statement": "theorem getD_map_range {α : Type} (f : Nat → α) (n i : Nat) (d : α) (h : i < n) :\n    ((List.range n).map f).getD i d = f i",
+      "file": "program/Twokey/Proofs/Wots.lean",
+      "line": 19,
+      "kind": "WOTS+ specification",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.msgDigits_length",
+      "short": "msgDigits_length",
+      "title": null,
+      "doc": "",
+      "statement": "theorem msgDigits_length (x : Bytes) : (msgDigits x).length = 24",
+      "file": "program/Twokey/Proofs/Wots.lean",
+      "line": 23,
+      "kind": "WOTS+ specification",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.msgDigits_le",
+      "short": "msgDigits_le",
+      "title": null,
+      "doc": "",
+      "statement": "theorem msgDigits_le (x : Bytes) : ∀ d ∈ msgDigits x, d ≤ 255",
+      "file": "program/Twokey/Proofs/Wots.lean",
+      "line": 26,
+      "kind": "WOTS+ specification",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.checksum_le",
+      "short": "checksum_le",
+      "title": null,
+      "doc": "",
+      "statement": "theorem checksum_le (m : List Nat) : checksum m ≤ 255 * m.length",
+      "file": "program/Twokey/Proofs/Wots.lean",
+      "line": 33,
+      "kind": "WOTS+ specification",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.checksum_msg_le",
+      "short": "checksum_msg_le",
+      "title": null,
+      "doc": "",
+      "statement": "theorem checksum_msg_le (x : Bytes) : checksum (msgDigits x) ≤ 6120",
+      "file": "program/Twokey/Proofs/Wots.lean",
+      "line": 40,
+      "kind": "WOTS+ specification",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.digits_le",
+      "short": "digits_le",
+      "title": null,
+      "doc": "Every digit is a byte: 0..255.",
+      "statement": "theorem digits_le (x : Bytes) : ∀ d ∈ digits x, d ≤ 255",
+      "file": "program/Twokey/Proofs/Wots.lean",
+      "line": 46,
+      "kind": "WOTS+ specification",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.digits_length",
+      "short": "digits_length",
+      "title": null,
+      "doc": "",
+      "statement": "theorem digits_length (x : Bytes) : (digits x).length = 26",
+      "file": "program/Twokey/Proofs/Wots.lean",
+      "line": 55,
+      "kind": "WOTS+ specification",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.digitAt_le",
+      "short": "digitAt_le",
+      "title": null,
+      "doc": "",
+      "statement": "theorem digitAt_le (x : Bytes) (i : Nat) : digitAt x i ≤ 255",
+      "file": "program/Twokey/Proofs/Wots.lean",
+      "line": 58,
+      "kind": "WOTS+ specification",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.recover_sign",
+      "short": "recover_sign",
+      "title": null,
+      "doc": "A signature walked to the end of its chains gives back the public key.",
+      "statement": "theorem recover_sign (seed : Bytes) (c : KeyCtx) (x : Bytes) :\n    recoverEnds c x (sign seed c x) = publicEnds seed c",
+      "file": "program/Twokey/Proofs/Wots.lean",
+      "line": 68,
+      "kind": "WOTS+ specification",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.wots_complete",
+      "short": "wots_complete",
+      "title": "Completeness",
+      "doc": "An honest signature of any intent verifies under the key it was made with.",
+      "statement": "theorem wots_complete (seed : Bytes) (c : KeyCtx) (x : Bytes) :\n    verify c x (sign seed c x) (pkHash c (publicEnds seed c)) = true",
+      "file": "program/Twokey/Proofs/Wots.lean",
+      "line": 81,
+      "kind": "WOTS+ specification",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.verifySteps_eq",
+      "short": "verifySteps_eq",
+      "title": "The cost of verifying",
+      "doc": "The verifier hashes `Σ (255 − d_i)` times, which is always `255 × (⌊checksum / 256⌋ + 2)`: from 510 to 6,375 hashes. The program's compute units follow it.",
+      "statement": "theorem verifySteps_eq (x : Bytes) :\n    verifySteps x = 255 * (checksum (msgDigits x) / 256 + 2)",
+      "file": "program/Twokey/Proofs/Wots.lean",
+      "line": 87,
+      "kind": "WOTS+ specification",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.verifySteps_bounds",
+      "short": "verifySteps_bounds",
+      "title": null,
+      "doc": "",
+      "statement": "theorem verifySteps_bounds (x : Bytes) : 510 ≤ verifySteps x ∧ verifySteps x ≤ 6375",
+      "file": "program/Twokey/Proofs/Wots.lean",
+      "line": 95,
+      "kind": "WOTS+ specification",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.checksum_mono_eq",
+      "short": "checksum_mono_eq",
+      "title": null,
+      "doc": "",
+      "statement": "theorem checksum_mono_eq : ∀ (a b : List Nat), a.length = b.length → PointwiseLe a b →\n    (∀ d ∈ b, d ≤ 255) → checksum b ≤ checksum a ∧ (checksum b = checksum a → a = b)",
+      "file": "program/Twokey/Proofs/Wots.lean",
+      "line": 110,
+      "kind": "WOTS+ specification",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.getD_append_left'",
+      "short": "getD_append_left'",
+      "title": null,
+      "doc": "",
+      "statement": "theorem getD_append_left' (l l' : List Nat) (n : Nat) (h : n < l.length) :\n    (l ++ l').getD n 0 = l.getD n 0",
+      "file": "program/Twokey/Proofs/Wots.lean",
+      "line": 127,
+      "kind": "WOTS+ specification",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.getD_append_right'",
+      "short": "getD_append_right'",
+      "title": null,
+      "doc": "",
+      "statement": "theorem getD_append_right' (l l' : List Nat) (n : Nat) (h : l.length ≤ n) :\n    (l ++ l').getD n 0 = l'.getD (n - l.length) 0",
+      "file": "program/Twokey/Proofs/Wots.lean",
+      "line": 131,
+      "kind": "WOTS+ specification",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.digitAt_msg",
+      "short": "digitAt_msg",
+      "title": null,
+      "doc": "",
+      "statement": "theorem digitAt_msg (x : Bytes) (i : Nat) (h : i < 24) : digitAt x i = (msgDigits x).getD i 0",
+      "file": "program/Twokey/Proofs/Wots.lean",
+      "line": 135,
+      "kind": "WOTS+ specification",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.digitAt_24",
+      "short": "digitAt_24",
+      "title": null,
+      "doc": "",
+      "statement": "theorem digitAt_24 (x : Bytes) : digitAt x 24 = checksum (msgDigits x) / 256",
+      "file": "program/Twokey/Proofs/Wots.lean",
+      "line": 139,
+      "kind": "WOTS+ specification",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.digitAt_25",
+      "short": "digitAt_25",
+      "title": null,
+      "doc": "",
+      "statement": "theorem digitAt_25 (x : Bytes) : digitAt x 25 = checksum (msgDigits x) % 256",
+      "file": "program/Twokey/Proofs/Wots.lean",
+      "line": 144,
+      "kind": "WOTS+ specification",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Twokey.Proofs.wots_no_domination",
+      "short": "wots_no_domination",
+      "title": "No forgery by walking forward",
+      "doc": "If two intents have different digits, the second has a digit strictly below the first's on some chain: a signature of the first never yields one of the second without inverting the hash.",
+      "statement": "theorem wots_no_domination (x y : Bytes) (h : digits x ≠ digits y) :\n    ∃ i, i < chainCount ∧ digitAt y i < digitAt x i",
+      "file": "program/Twokey/Proofs/Wots.lean",
+      "line": 152,
+      "kind": "WOTS+ specification",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

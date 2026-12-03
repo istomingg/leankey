@@ -1,0 +1,21 @@
+{
+  "name": "@twokey/scripts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "e2e": "bun localnet/e2e.ts",
+    "challenge": "bun challenge.ts"
+  },
+  "dependencies": {
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0",
+    "@noble/post-quantum": "0.7.1",
+    "@solana/web3.js": "1.98.4",
+    "@twokey/core": "workspace:*",
+    "bs58": "6.0.0"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5"
+  }
+}

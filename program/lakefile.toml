@@ -1,0 +1,18 @@
+name = "twokey"
+version = "0.1.0"
+defaultTargets = ["Twokey"]
+
+# lean-svm (Anatoly Yakovenko): Lean 4 -> sBPF v3. Pinned to an exact commit so every machine
+# builds the same bytes.
+[[require]]
+name = "lean-svm"
+git = "https://github.com/aeyakovenko/lean-svm"
+rev = "a49cc65f84682eca6c5ddaefc5c22a5a19a55b48"
+
+[[lean_lib]]
+name = "Twokey"
+
+# `make vectors`: test vectors (keys, signatures, digests, intents) computed by the Lean spec.
+[[lean_exe]]
+name = "twokey-vectors"
+root = "Vectors"

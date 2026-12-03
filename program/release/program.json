@@ -1,0 +1,128 @@
+{
+  "file": "twokey.so",
+  "sha256": "4e174b5a9bdd90ca5092b8db8bb4b0b158b722902a75d863ffc47ae684e69b1d",
+  "bytes": 14688,
+  "built": "2026-12-02T23:11:40.488Z",
+  "measurements": {
+    "soBytes": 14688,
+    "generatedAt": "2026-12-02T22:14:54.610Z",
+    "runtime": "LiteSVM 1.6.3 (Agave 4.x, sBPF v3)",
+    "InitVault": {
+      "runs": 36,
+      "cuMin": 4461,
+      "cuMax": 4461,
+      "cuAvg": 4461,
+      "txBytes": 278
+    },
+    "WithdrawSol": {
+      "runs": 13,
+      "cuMin": 486660,
+      "cuMax": 647820,
+      "cuAvg": 542446,
+      "txBytes": 942,
+      "steps": {
+        "min": 3060,
+        "max": 4080,
+        "avg": 3413
+      }
+    },
+    "refused: bad signature": {
+      "runs": 1,
+      "cuMin": 566934,
+      "cuMax": 566934,
+      "cuAvg": 566934,
+      "txBytes": 942
+    },
+    "WithdrawSol (worst of 4,000 intents)": {
+      "runs": 1,
+      "cuMin": 768690,
+      "cuMax": 768690,
+      "cuAvg": 768690,
+      "txBytes": 942,
+      "steps": {
+        "min": 4845,
+        "max": 4845,
+        "avg": 4845
+      }
+    },
+    "WithdrawSol (extrapolated 6,375 steps)": {
+      "runs": 1,
+      "cuMin": 1010392,
+      "cuMax": 1010392,
+      "cuAvg": 1010392,
+      "txBytes": 942,
+      "steps": {
+        "min": 6375,
+        "max": 6375,
+        "avg": 6375
+      }
+    },
+    "WithdrawToken (SPL Token)": {
+      "runs": 1,
+      "cuMin": 568645,
+      "cuMax": 568645,
+      "cuAvg": 568645,
+      "txBytes": 1042,
+      "steps": {
+        "min": 3570,
+        "max": 3570,
+        "avg": 3570
+      }
+    },
+    "CloseTokenAccount (SPL Token)": {
+      "runs": 1,
+      "cuMin": 407339,
+      "cuMax": 407339,
+      "cuAvg": 407339,
+      "txBytes": 968,
+      "steps": {
+        "min": 2550,
+        "max": 2550,
+        "avg": 2550
+      }
+    },
+    "WithdrawToken (Token-2022)": {
+      "runs": 1,
+      "cuMin": 530284,
+      "cuMax": 530284,
+      "cuAvg": 530284,
+      "txBytes": 1042,
+      "steps": {
+        "min": 3315,
+        "max": 3315,
+        "avg": 3315
+      }
+    },
+    "CloseTokenAccount (Token-2022)": {
+      "runs": 1,
+      "cuMin": 569960,
+      "cuMax": 569960,
+      "cuAvg": 569960,
+      "txBytes": 968,
+      "steps": {
+        "min": 3570,
+        "max": 3570,
+        "avg": 3570
+      }
+    },
+    "CloseVault": {
+      "runs": 1,
+      "cuMin": 526949,
+      "cuMax": 526949,
+      "cuAvg": 526949,
+      "txBytes": 934,
+      "steps": {
+        "min": 3315,
+        "max": 3315,
+        "avg": 3315
+      }
+    },
+    "refused: public-key attack": {
+      "runs": 9,
+      "cuMin": 159,
+      "cuMax": 607433,
+      "cuAvg": 495064,
+      "txBytes": 1042
+    }
+  }
+}

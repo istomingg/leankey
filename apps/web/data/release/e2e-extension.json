@@ -1,0 +1,122 @@
+{
+  "ranAt": "2026-12-03T09:01:31.248Z",
+  "browser": "chromium (Playwright)",
+  "passed": 19,
+  "total": 19,
+  "checks": [
+    {
+      "name": "onboarding: create a seed, wrong backup answers are refused, the right ones pass",
+      "ok": true,
+      "detail": "hot account 8qc7…",
+      "ms": 712
+    },
+    {
+      "name": "the seed in storage is encrypted: no word of it is readable",
+      "ok": true,
+      "detail": "",
+      "ms": 1
+    },
+    {
+      "name": "settings: switch to localnet",
+      "ok": true,
+      "detail": "",
+      "ms": 135
+    },
+    {
+      "name": "lock, a wrong password is refused, the right one unlocks",
+      "ok": true,
+      "detail": "",
+      "ms": 377
+    },
+    {
+      "name": "built-in owner: open a vault from the UI",
+      "ok": true,
+      "detail": "8UKV…, key #0",
+      "ms": 1580
+    },
+    {
+      "name": "built-in owner: withdraw 0.5 SOL through the UI, key #0 → #1 on chain",
+      "ok": true,
+      "detail": "slot 10 · key #0 → #1 · 526,950 CU",
+      "ms": 1183
+    },
+    {
+      "name": "the journal recorded key #0's intent and marked it settled",
+      "ok": true,
+      "detail": "",
+      "ms": 1
+    },
+    {
+      "name": "Wallet Standard: the dApp finds Lean Key with the solana: and twokey: features",
+      "ok": true,
+      "detail": "12 features",
+      "ms": 2
+    },
+    {
+      "name": "a request before connecting is refused",
+      "ok": true,
+      "detail": "",
+      "ms": 2
+    },
+    {
+      "name": "connect: rejected in the approval window, the dApp gets an error",
+      "ok": true,
+      "detail": "",
+      "ms": 89
+    },
+    {
+      "name": "connect: approved, the dApp sees the hot account",
+      "ok": true,
+      "detail": "",
+      "ms": 146
+    },
+    {
+      "name": "signMessage: the signature verifies under the hot account's key",
+      "ok": true,
+      "detail": "",
+      "ms": 153
+    },
+    {
+      "name": "signAndSendTransaction: clear signing shows the transfer, it lands on chain",
+      "ok": true,
+      "detail": "",
+      "ms": 434
+    },
+    {
+      "name": "external owner: the dApp's wallet opens a vault, the extension gives only key #0's hash",
+      "ok": true,
+      "detail": "pqbi…",
+      "ms": 972
+    },
+    {
+      "name": "look-alike vaults: a vault of the same owner opened with another seed is told apart",
+      "ok": true,
+      "detail": "41Vc… refused",
+      "ms": 530
+    },
+    {
+      "name": "external owner: withdraw 0.25 SOL, both signatures, key #0 → #1",
+      "ok": true,
+      "detail": "486,660 CU simulated",
+      "ms": 927
+    },
+    {
+      "name": "journal rule: key #1 signs one intent; a different second intent is refused, the same one is re-signed identically",
+      "ok": true,
+      "detail": "Key #1 of this vault already signed a different intent. Only that inte",
+      "ms": 462
+    },
+    {
+      "name": "the popup renders the vault list (360×600)",
+      "ok": true,
+      "detail": "",
+      "ms": 181
+    },
+    {
+      "name": "disconnect revokes the site",
+      "ok": true,
+      "detail": "",
+      "ms": 6
+    }
+  ]
+}

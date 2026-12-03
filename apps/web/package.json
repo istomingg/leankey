@@ -1,0 +1,44 @@
+{
+  "name": "@twokey/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 6100",
+    "build": "next build",
+    "e2e:app": "bun tests/app-e2e.ts",
+    "start": "next start -p 6100",
+    "typecheck": "tsc --noEmit",
+    "screens": "bun scripts/screens.ts"
+  },
+  "dependencies": {
+    "@mdx-js/mdx": "3.1.1",
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0",
+    "@noble/post-quantum": "0.7.1",
+    "@solana/wallet-standard-features": "1.5.0",
+    "@solana/web3.js": "1.98.4",
+    "@twokey/core": "workspace:*",
+    "@wallet-standard/app": "1.1.1",
+    "@wallet-standard/base": "1.1.1",
+    "bs58": "6.0.0",
+    "buffer": "6.0.3",
+    "next": "16.4.6",
+    "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "rehype-slug": "6.0.0",
+    "remark-gfm": "4.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/bun": "1.4.5",
+    "@types/node": "24.19.4",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "playwright": "1.65.2",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
+  }
+}

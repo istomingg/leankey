@@ -1,0 +1,43 @@
+{
+  "version": "0.1.0",
+  "builtAt": "2026-12-03T13:41:16.818Z",
+  "wxt": "0.21.5",
+  "safari": "Xcode project compiles unsigned (xcodebuild, CODE_SIGNING_ALLOWED=NO)",
+  "files": [
+    {
+      "browser": "chrome",
+      "file": "leankey-0.1.0-chrome.zip",
+      "sha256": "588e8ef12b7e640567d63daf3d0acb77e6180cc345f3ce21d461edf057f2d728",
+      "bytes": 728944,
+      "note": "Chrome, Brave, Arc, Opera"
+    },
+    {
+      "browser": "edge",
+      "file": "leankey-0.1.0-edge.zip",
+      "sha256": "588e8ef12b7e640567d63daf3d0acb77e6180cc345f3ce21d461edf057f2d728",
+      "bytes": 728944,
+      "note": "Microsoft Edge"
+    },
+    {
+      "browser": "firefox",
+      "file": "leankey-0.1.0-firefox.zip",
+      "sha256": "7448a72d022c758f1553af8d485d391dde895c51d49b54906f9c8524a06f31fc",
+      "bytes": 729011,
+      "note": "Firefox 140+, MV3"
+    },
+    {
+      "browser": "sources",
+      "file": "leankey-0.1.0-sources.zip",
+      "sha256": "1bcefab922b8d299aa41d751463542a5e4b5a1b645e1dba4ff1e787a70888aac",
+      "bytes": 156741,
+      "note": "Source archive for store review (extension + @twokey/core)"
+    },
+    {
+      "browser": "safari-xcode",
+      "file": "leankey-0.1.0-safari-xcode.zip",
+      "sha256": "daf589fd41488c23a02546e701429c00562ef77b827808f87967c89a00d626b5",
+      "bytes": 1126905,
+      "note": "Xcode project for Safari on macOS: open, sign with your team, run"
+    }
+  ]
+}

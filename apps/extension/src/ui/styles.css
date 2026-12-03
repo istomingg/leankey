@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@import "@fontsource-variable/open-sans/index.css";
+@import "@fontsource-variable/fira-code/index.css";
+
+/* Security printing, in blue: Key A (Ed25519) ultramarine, Key B (WOTS+, post-quantum) cerulean. */
+:root {
+  --bg: #f9fbfd;
+  --surface: #ffffff;
+  --ink: #24343a;
+  --muted: #5b6f75;
+  --line: #dfe5ee;
+  --key-a: #0000ff;
+  --key-b: #4d4dff;
+  --danger: #c0392b;
+  --on-ink: #ffffff;
+  color-scheme: light;
+}
+:root[data-theme="vault"] {
+  --bg: #0b1120;
+  --surface: #111a2d;
+  --ink: #e2e9f3;
+  --muted: #93a3b8;
+  --line: #22304a;
+  --key-a: #7c7cff;
+  --key-b: #a3a3ff;
+  --danger: #ff7a66;
+  --on-ink: #0b1120;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="paper"]) {
+    --bg: #0b1120;
+    --surface: #111a2d;
+    --ink: #e2e9f3;
+    --muted: #93a3b8;
+    --line: #22304a;
+    --key-a: #7c7cff;
+    --key-b: #a3a3ff;
+    --danger: #ff7a66;
+    --on-ink: #0b1120;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-key-a: var(--key-a);
+  --color-key-b: var(--key-b);
+  --color-danger: var(--danger);
+  --color-on-ink: var(--on-ink);
+  --font-display: "Open Sans Variable", "Open Sans", Arial, sans-serif;
+  --font-sans: "Open Sans Variable", "Open Sans", Arial, sans-serif;
+  --font-mono: "Fira Code Variable", "Fira Code", ui-monospace, monospace;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "zero" 1;
+}
+/* a row of dots under a header */
+.dot-rule {
+  height: 6px;
+  background-image: radial-gradient(circle at 3px 3px, color-mix(in srgb, var(--key-a) 45%, transparent) 1.2px, transparent 1.7px);
+  background-size: 10px 6px;
+  -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent);
+  mask-image: linear-gradient(90deg, #000 60%, transparent);
+}
+:focus-visible {
+  outline: 2px solid var(--key-a);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
